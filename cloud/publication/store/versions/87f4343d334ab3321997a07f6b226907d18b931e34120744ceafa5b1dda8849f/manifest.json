@@ -19,19 +19,19 @@
   },
   "calendar_sha256": "7d855f22f0a2cb88c54980b2980dc10ed91e53c980e02591afed907b2dc747c3",
   "cost_rate": 0.001,
-  "data_date": "2026-12-03",
-  "downloaded_at": "2026-12-03T20:38:43.541632+00:00",
+  "data_date": "2026-12-04",
+  "downloaded_at": "2026-12-05T02:33:50.950877+00:00",
   "engine": "MAIN",
   "files": {
-    "backtest.csv": "5caf73867b39fad31ae22d299bd05c835e0a2e54e58a363636c9d00186cc343e",
-    "features.csv": "ddf4fd3774b46859599ce40d72cf30d550913f54ba0c02553b552ca77d8b2f06",
-    "latest.json": "0fe3d99efda32f622ad575f430933baed4bdf9aca9e98819ddaabe778efcc2c7",
-    "metrics.csv": "07afc288bb341132dfda8a6c3a03c0b9591e9f09779841095a9e69ef1d7ddee0",
-    "prices.csv": "9127e0ae66a2e49352a9f2b2a61f0aef4e887fa5f339fec94189b52b26a01860",
-    "signals.csv": "05ef44c56c6cc3df30c418198d6735717d2f2f7cfed318c989d41fcb1c1f746b",
-    "turnover.csv": "f6ec965039634fd16c4e45245a20cd05f4eeb1c72a5788f47476af2b09dfe22d"
+    "backtest.csv": "ba5d1a09ae6e2bb4f2d0f60ce49404fcace2a858dec796baeb9034129bb09389",
+    "features.csv": "52649907fa26251b52ed521dee440bbbee075cd9d11dad35d417052fd5c56805",
+    "latest.json": "ba27b7ef977a6a691104273fcc952732e289f23e7cfae897f4a29a67418ce05e",
+    "metrics.csv": "59863f8d097906fc2906e29d5f0e9923f33de67997d58c36a50cfda2c5e2760b",
+    "prices.csv": "5e8e8419d730d4981af4cca45e686df0a80b027ed8c6340d124253d7533f1a8e",
+    "signals.csv": "58e90106e2b6ad26d1d0b087651236cb2fe718378735b3d3f7bc948d86b8fd6d",
+    "turnover.csv": "9450ee3fda0913e4c461fed33f894014f99713dde283e42813ae3d4b37d34645"
   },
-  "generated_at": "2026-12-03T20:38:43.541632+00:00",
+  "generated_at": "2026-12-05T02:33:50.950877+00:00",
   "implementation_sha256": {
     "backtesting/costs.py": "16363467767b15fff9a4ad554f3fad372d82467d59dae31dbb5b28a1eae06439",
     "backtesting/exposures.py": "09a2ce1a74ea23ec5abc6a47a361983d603b2e8dfd460c71421da327948c65b2",
@@ -57,7 +57,7 @@
     "pipeline/store.py": "00b9b9bcdd4590972c11db695a4edc4ebda49cfbf06bef416f4c55d07c3c201e",
     "regimes/persistence.py": "00ce10de778f58d7bd2e41d9432ece824f0bedc9d2d2f36b63e04dab634049c3"
   },
-  "last_signal_date": "2026-12-03",
+  "last_signal_date": "2026-12-04",
   "model_hashes": {
     "markov/cvar_mapping.json": "c6a5d042a4101029cd5b35a33d90dee4522b0034d77ba017ddf5499548a0d2f2",
     "markov/metadata.json": "5a510967585e8662e525882163854587702d3f35cef12a19338fb9fe755fce50",
@@ -68,16 +68,16 @@
     "xgboost/validation.json": "88172d08547b6102a9eb336d28af9b809d3078305d8f18955a6166d8b2b194bf"
   },
   "model_manifest_sha256": "1e63e51d70278a60188db1351f5f5e081f8cfa011d82ce0012317ac4f676a68c",
-  "new_sessions": 6,
+  "new_sessions": 1,
   "package_id": "riskbex-main-v1",
-  "previous_version": "4ea62a8bcc24c315776c6536c6859865a317229bd63fe3a7c9442d830921aecf",
-  "price_sha256": "373df33f9941377a1f0bc9f2f123957a007b55c4ca59b6be074a51ef620a330e",
+  "previous_version": "05d87d3da8673bf2b8f73211ca5eadccf898deecb17cd857a6ff2b5467559ec8",
+  "price_sha256": "d46b402bfc7917e11217a0425f867cb9b36e8ba650959b8f63f9d685aa37f5e8",
   "provenance": "frozen MAIN parameters; causal-v1 predictions; training-only CVaR; no fit",
   "regression_receipt_sha256": "526b4a94bf1e3dde0a20124249632f421b39f7620db789376a736fb82f788fc4",
   "return_convention": "log; target(t-1) times return(t); first OOS dropped",
   "schema_version": 1,
   "source": "yahoo-finance:^IBEX:1d:auto_adjust=True",
   "status": "validated",
-  "target_session_date": "2026-12-04",
-  "version": "05d87d3da8673bf2b8f73211ca5eadccf898deecb17cd857a6ff2b5467559ec8"
+  "target_session_date": "2026-12-07",
+  "version": "87f4343d334ab3321997a07f6b226907d18b931e34120744ceafa5b1dda8849f"
 }
