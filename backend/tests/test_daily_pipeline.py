@@ -40,7 +40,18 @@ class CalendarAndProviderTests(unittest.TestCase):
         self.assertEqual(str(calendar().eligible('2026-04-23T18:00Z').date()),'2026-04-23')
     def test_unknown_calendar(self):
         with self.assertRaisesRegex(ValueError,'coverage'):
-            calendar().eligible('2027-02-01T22:00Z')
+            calendar().eligible('2028-02-01T22:00Z')
+    def test_calendar_2027_rollover_holidays_and_half_days(self):
+        cal = calendar()
+        self.assertEqual(cal.next_session('2026-12-31').date().isoformat(), '2027-01-04')
+        self.assertEqual(cal.next_session('2027-03-25').date().isoformat(), '2027-03-30')
+        for day in ('2027-12-24', '2027-12-31'):
+            with self.subTest(day=day):
+                self.assertEqual(len(cal.sessions(day, day)), 1)
+                self.assertNotEqual(cal.eligible(f'{day}T13:00Z').date().isoformat(), day)
+                self.assertEqual(cal.eligible(f'{day}T19:00Z').date().isoformat(), day)
+        with self.assertRaisesRegex(ValueError, 'coverage'):
+            cal.next_session('2027-12-31')
     def test_timezone_required(self):
         with self.assertRaises(ValueError): calendar().eligible('2026-04-23')
     def test_next_session(self):
