@@ -26,6 +26,8 @@ jobs:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
+      # Keep the frozen replay byte-identical across runners with and without AVX-512.
+      NPY_DISABLE_CPU_FEATURES: 'AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR'
       RISKBEX_PUBLICATION_ENABLED: ${{ vars.RISKBEX_PUBLICATION_ENABLED }}
     defaults:
       run:
