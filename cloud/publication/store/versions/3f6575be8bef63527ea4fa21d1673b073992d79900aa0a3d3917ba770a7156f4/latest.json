@@ -7,42 +7,42 @@
   "execution_rule": "Use this target during the next session; do not shift the signal again.",
   "features": {
     "cvar_95_60d": -0.021178823390508212,
-    "downside_vol_20d": 0.005692261933643298,
-    "downside_vol_60d": 0.006177837156267886,
-    "drawdown": -0.048032038300328206,
-    "ewma_vol": 0.011007561124866052,
-    "ret_1d": -0.011599230487064311,
-    "ret_20d": -0.036874056595913356,
-    "ret_60d": -0.03015502193188541,
-    "skew_60d": 0.2075179345715485,
-    "vol_20d": 0.011716979006883094,
-    "vol_60d": 0.011305039638927816
+    "downside_vol_20d": 0.005427473777805401,
+    "downside_vol_60d": 0.006056368236022634,
+    "drawdown": -0.0579411505809585,
+    "ewma_vol": 0.010975685734699968,
+    "ret_1d": -0.010463635079242885,
+    "ret_20d": -0.05006865701481982,
+    "ret_60d": -0.02445385526390852,
+    "skew_60d": 0.22304420614645293,
+    "vol_20d": 0.01181688157505967,
+    "vol_60d": 0.011194586389695308
   },
   "freshness": {
     "calendar_id": "bme-2026-reviewed-v1",
-    "checked_at": "2026-12-11T10:23:59.314291+00:00",
-    "expected_data_date": "2026-12-10",
+    "checked_at": "2026-12-12T10:38:02.287394+00:00",
+    "expected_data_date": "2026-12-11",
     "status": "current_at_generation"
   },
-  "generated_at": "2026-12-11T10:23:59.314291+00:00",
+  "generated_at": "2026-12-12T10:38:02.287394+00:00",
   "information_available_after": "close_of_information_session",
-  "last_valid_session": "2026-12-10",
+  "last_valid_session": "2026-12-11",
   "market": {
-    "ibex_close": 19242.69921875,
-    "ret_1d": -0.011599230487064311
+    "ibex_close": 19042.400390625,
+    "ret_1d": -0.010463635079242885
   },
   "markov": {
-    "economic_label": "low_risk",
+    "economic_label": "medium_risk",
     "horizon": "current_session_filtered_state",
     "parameter_id": "1884f3ed40c6aaae9a79022487659e045905b4802b507a6f8c3ce88d19e2e7d3",
     "probabilities": {
-      "0": 0.5582603854435142,
-      "1": 0.005402146280714429,
-      "2": 0.43633746827577125
+      "0": 0.4822185153601735,
+      "1": 0.006774557426845056,
+      "2": 0.5110069272129817
     },
-    "regime": 0,
-    "risk_order": 1,
-    "state_date": "2026-12-10"
+    "regime": 2,
+    "risk_order": 2,
+    "state_date": "2026-12-11"
   },
   "package_id": "riskbex-main-v1",
   "provenance": {
@@ -72,13 +72,13 @@
       "ml/inference.py": "9a2764a0e52c080589193f2a95f1009263e90f55f891da935de8c78ff947120a",
       "regimes/persistence.py": "00ce10de778f58d7bd2e41d9432ece824f0bedc9d2d2f36b63e04dab634049c3"
     },
-    "last_price_session": "2026-12-10",
+    "last_price_session": "2026-12-11",
     "live_market_freshness_verified": true,
     "manifest_sha256": "1e63e51d70278a60188db1351f5f5e081f8cfa011d82ce0012317ac4f676a68c",
     "models_retrained": false,
-    "operational_version": "0b77de68848e4e490d24825d878965b0a67544d6e0a7df5b0a02d9a2e598d149",
-    "price_prefix_sha256": "28efbce4693f4db929b209aa93b9e68ad92bc0a3c249a359520c2d5b6af55497",
-    "price_rows_including_initialization": 6855,
+    "operational_version": "3f6575be8bef63527ea4fa21d1673b073992d79900aa0a3d3917ba770a7156f4",
+    "price_prefix_sha256": "abeb9c2ea49598ab1334986b9887fe90f3f6a26bbfc1d13ec79c6338414e3610",
+    "price_rows_including_initialization": 6856,
     "regime_reference_sha256": "7b23766dc9a6f8d440d2523dc8e5e61d069b866b1e8403a0a44d2c064d15b1db",
     "required_versions": {
       "numpy": "2.3.4",
@@ -94,22 +94,22 @@
   },
   "requested_as_of": null,
   "schema_version": 1,
-  "signal_information_date": "2026-12-10",
+  "signal_information_date": "2026-12-11",
   "target_exposures": {
     "ml_hard": 0.5905564268560006,
-    "ml_probability_weighted": 0.6095814206574958,
-    "regime_based": 1.0
+    "ml_probability_weighted": 0.6102141890894115,
+    "regime_based": 0.5905564268560006
   },
-  "target_session_date": "2026-12-11",
+  "target_session_date": "2026-12-14",
   "xgboost": {
     "economic_label": "medium_risk",
     "horizon": "next_market_session",
-    "information_date": "2026-12-10",
+    "information_date": "2026-12-11",
     "model_id": "4368859c76af72ba48dd74158251faf0011e6a81c2162f73e94c21d98343469e",
     "probabilities": {
-      "0": 0.0469420924782753,
-      "1": 0.0008304670918732882,
-      "2": 0.9522274732589722
+      "0": 0.048891447484493256,
+      "1": 0.0015342511469498277,
+      "2": 0.94957435131073
     },
     "regime_pred": 2,
     "risk_order": 2
