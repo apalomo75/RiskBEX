@@ -1,4 +1,11 @@
 {
+  "A scheduled GitHub Actions workflow processes market updates. New sessions are published when market data is available and passes validation.": "Un flujo programado de GitHub Actions procesa las actualizaciones del mercado. Las nuevas sesiones se publican cuando los datos están disponibles y superan la validación.",
+  "Track IBEX 35 risk and see how strategies adjust market exposure.": "Sigue el riesgo del IBEX 35 y descubre cómo las estrategias ajustan la exposición al mercado.",
+  "Explore RiskBEX": "Explora RiskBEX",
+  "About RiskBEX": "Acerca de RiskBEX",
+  "IBEX 35 · Closing prices by risk regime": "IBEX 35 · Cierres por régimen de riesgo",
+  "Up to 252 sessions. Risk is assessed at the close. Target exposure applies to the next session.": "Hasta 252 sesiones. El riesgo se estima al cierre y la exposición objetivo corresponde a la sesión siguiente.",
+  "How to read the home chart": "Cómo interpretar el gráfico de inicio",
   "Welcome / Home": "Bienvenida / Inicio",
   "Overview": "Visión general",
   "Performance": "Rentabilidad",

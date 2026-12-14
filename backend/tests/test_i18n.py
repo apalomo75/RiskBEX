@@ -76,6 +76,17 @@ class CatalogTests(unittest.TestCase):
                             missing.append((filename, node.lineno, part))
         self.assertEqual(missing, [])
 
+    def test_composed_strategy_and_risk_labels(self):
+        for risk in ('Low Risk', 'Medium Risk', 'High Risk'):
+            self.assertEqual(translate(risk + ': 40.70%', 'es'), ES[risk] + ': 40.70%')
+        description = 'Fully invested benchmark; no adaptive risk management.'
+        self.assertEqual(translate('**Buy & Hold** — ' + description, 'es'),
+                         '**' + ES['Buy & Hold'] + '** — ' + ES[description])
+        tail = translate('Tail CVaR: less severe than buy & hold by 1.00%.', 'es')
+        self.assertIn(ES['Tail CVaR'], tail)
+        self.assertIn('Menos grave', tail)
+        self.assertIn('1.00%', tail)
+
     def test_dynamic_stories_keep_numbers_and_translate_clauses(self):
         rows = [dict(Strategy=name, **{'Total Return': ret, 'Annualized Volatility': .1,
                  'Expected Shortfall (95%)': -.02, 'Maximum Drawdown': -.2,

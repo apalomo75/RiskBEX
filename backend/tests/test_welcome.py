@@ -97,7 +97,14 @@ class WelcomeTests(unittest.TestCase):
         self.assertEqual([len(col.metric) for col in metric_columns], [1, 1, 1])
         self.assertEqual(app.metric[2].value, pd.Timestamp(latest['publication']['data_date']).strftime('%d / %m / %Y'))
         spec = json.loads(app.get('vega_lite_chart')[0].proto.spec)
-        self.assertEqual(spec['height'], 250)
+        self.assertEqual(spec['height'], 310)
+        content = [item.type for item in app.main]
+        self.assertLess(content.index('metric'), content.index('vega_lite_chart'))
+        self.assertLess(content.index('vega_lite_chart'), content.index('button'))
+        encoding = spec['layer'][1]['encoding']
+        for channel in ('color', 'shape'):
+            self.assertEqual(len(set(encoding[channel]['scale']['range'])), 3)
+        self.assertIn('Track IBEX 35 risk', ' '.join(x.value for x in app.markdown))
         self.assertEqual(spec['layer'][1]['encoding']['color']['legend']['orient'], 'bottom')
         self.assertEqual(len(spec['layer'][1]['encoding']['tooltip']), 3)
         values = pa.ipc.open_stream(app.get('vega_lite_chart')[0].proto.datasets[0].data.data).read_all().to_pylist()
@@ -115,6 +122,14 @@ class WelcomeTests(unittest.TestCase):
         self.assertEqual(app.session_state.current_page, 'Welcome / Home')
         self.assertIn(translate('Current Market Regime · Filtered', 'es'), [m.label for m in app.metric])
         self.assertIn('**' + translate('Stale', 'es') + '**', [m.value for m in app.markdown])
+        self.assertIn('Sigue el riesgo del IBEX 35', ' '.join(x.value for x in app.markdown))
+        translated = pa.ipc.open_stream(app.get('vega_lite_chart')[0].proto.datasets[0].data.data).read_all().to_pylist()
+        self.assertEqual([(r['Session'], r['IBEX 35 Close']) for r in values],
+                         [(r['Session'], r['IBEX 35 Close']) for r in translated])
+        self.assertEqual([translate(r['Market Regime'], 'es') for r in values],
+                         [r['Market Regime'] for r in translated])
+        axis = json.loads(app.get('vega_lite_chart')[0].proto.spec)['layer'][0]['encoding']['x']['axis']
+        self.assertEqual(axis['format'], '%d/%m/%y')
         spanish = json.dumps(json.loads(app.get('vega_lite_chart')[0].proto.spec), ensure_ascii=False)
         for label in ['Low Risk', 'Medium Risk', 'High Risk', 'IBEX 35 Close', 'Session']:
             self.assertIn(translate(label, 'es'), spanish)

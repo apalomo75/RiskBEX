@@ -24,7 +24,9 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-render_language_selector()
+with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
+    st.title("RISKBEX", anchor=False, width="content")
+    render_language_selector()
 
 st.markdown(
     """
@@ -34,17 +36,17 @@ st.markdown(
         --sand-soft: #e7d8c5;
         --sand-light: #f3ece3;
         --sand-dark: #b79a77;
-        --black: #0f0f0f;
-        --charcoal: #171717;
+        --black: #22262b;
+        --charcoal: #22262b;
         --panel: rgba(214, 194, 168, 0.06);
         --panel-strong: rgba(214, 194, 168, 0.10);
         --white-soft: #f8f6f2;
-        --muted: #a39a8f;
+        --muted: #c4cbd2;
         --border: rgba(214, 194, 168, 0.20);
         --shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
 
-    .stMarkdown p { line-height: 1.65; }
+    .stMarkdown p { line-height: 1.5; }
 
     .welcome-highlights {
         display: flex;
@@ -62,7 +64,7 @@ st.markdown(
     }
 
     .stApp {
-        background: linear-gradient(180deg, #0f0f0f 0%, #171717 55%, #111111 100%);
+        background: var(--charcoal);
         color: var(--white-soft);
     }
 
@@ -84,7 +86,7 @@ st.markdown(
     .block-container {
         max-width: 1680px;
         padding-inline: clamp(1rem, 3vw, 3rem);
-        padding-top: 1.4rem;
+        padding-top: 3.25rem;
         padding-bottom: 2rem;
     }
 
@@ -92,8 +94,41 @@ st.markdown(
         .block-container { padding-inline: 1rem; }
     }
 
-    h1, h2, h3, h4, h5, h6, p, label, div, span {
-        color: var(--white-soft);
+    .stApp h1, .stApp h2, .stApp h3 {
+        line-height: 1.25;
+        padding-block: 0.2rem;
+    }
+    .stApp h1 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: 0.045em; color: var(--sand); }
+    .stApp h2 { font-size: 1.35rem; }
+    .stApp h3 { font-size: 1.12rem; }
+    .stApp [data-testid="stCaptionContainer"] p,
+    .stApp [data-testid="stCaptionContainer"] { color: var(--muted) !important; }
+    /* The language names work even when the device lacks flag glyphs. */
+    .st-key-ui_language [data-testid="stIconEmoji"] { display: none; }
+    .stApp [data-testid="stMetricValue"] { font-size: clamp(1.22rem, 2vw, 1.65rem); }
+    .stApp [data-testid="stMetricValue"] > div { white-space: normal; overflow-wrap: anywhere; }
+    .st-key-pulse [data-testid="stColumn"] {
+        background: #2d333a;
+        border: 1px solid #444c55;
+        border-top: 2px solid #d8b27d;
+        border-radius: 12px;
+        padding: 0.8rem 1rem;
+    }
+    .st-key-pulse [data-testid="stVerticalBlock"] { gap: 0.25rem; }
+    .st-key-pulse [data-testid="stMetricLabel"] p { color: #d3dae2; }
+    .st-key-pulse strong { font-size: 0.875rem; color: var(--sand); }
+    .stApp button:focus-visible { outline: 3px solid #efcc96; outline-offset: 3px; }
+    @media (max-width: 640px) {
+        .st-key-pulse [data-testid="stColumn"] { padding: 0.5rem 0.8rem; }
+        .st-key-pulse [data-testid="stMetric"] {
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .stApp * { animation: none !important; transition: none !important; }
     }
 
     @keyframes fadeSlideUp {
@@ -105,153 +140,6 @@ st.markdown(
             opacity: 1;
             transform: translateY(0);
         }
-    }
-
-    @keyframes softAppear {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
-    }
-
-    .hero-link {
-        text-decoration: none !important;
-        color: inherit !important;
-        display: block;
-    }
-
-    .landing-wrapper {
-        min-height: 92vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: softAppear 0.5s ease-out;
-    }
-
-    .landing-box {
-        width: 100%;
-        min-height: 84vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background:
-            radial-gradient(circle at top left, rgba(214, 194, 168, 0.18), transparent 35%),
-            linear-gradient(135deg, rgba(214, 194, 168, 0.17), rgba(214, 194, 168, 0.04));
-        border: 1px solid var(--border);
-        border-radius: 32px;
-        box-shadow: var(--shadow);
-        padding: 3.2rem;
-        cursor: pointer;
-        transition: transform 0.22s ease, box-shadow 0.22s ease, border 0.22s ease;
-        overflow: hidden;
-        position: relative;
-    }
-
-    .landing-box:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 20px 42px rgba(0, 0, 0, 0.35);
-        border: 1px solid rgba(214, 194, 168, 0.34);
-    }
-
-    .landing-box::after {
-        content: "";
-        position: absolute;
-        right: -80px;
-        bottom: -80px;
-        width: 260px;
-        height: 260px;
-        background: radial-gradient(circle, rgba(214, 194, 168, 0.10), transparent 70%);
-        border-radius: 50%;
-        pointer-events: none;
-    }
-
-    .landing-content {
-        max-width: 980px;
-        animation: fadeSlideUp 0.7s ease-out;
-        position: relative;
-        z-index: 2;
-    }
-
-    .landing-kicker {
-        display: inline-block;
-        background: rgba(214, 194, 168, 0.14);
-        color: var(--sand-soft);
-        border: 1px solid rgba(214, 194, 168, 0.25);
-        border-radius: 999px;
-        padding: 0.45rem 0.95rem;
-        font-size: 0.95rem;
-        letter-spacing: 0.05em;
-        margin-bottom: 1rem;
-    }
-
-    .landing-title {
-        font-size: 4.3rem;
-        font-weight: 800;
-        line-height: 1.01;
-        margin-bottom: 0.7rem;
-        color: var(--sand-light);
-    }
-
-    .landing-subline {
-        font-size: 1rem;
-        color: var(--sand-dark);
-        margin-bottom: 1rem;
-        letter-spacing: 0.03em;
-    }
-
-    .landing-author {
-        font-size: 0.98rem;
-        color: var(--muted);
-        margin-bottom: 1.1rem;
-    }
-
-    .landing-subtitle {
-        font-size: 1.14rem;
-        line-height: 1.78;
-        color: #ebe3d9;
-        max-width: 900px;
-    }
-
-    .landing-badges {
-        display: flex;
-        gap: 0.65rem;
-        flex-wrap: wrap;
-        margin-top: 1.5rem;
-    }
-
-    .landing-badge {
-        display: inline-block;
-        background: rgba(214, 194, 168, 0.08);
-        border: 1px solid rgba(214, 194, 168, 0.22);
-        color: var(--sand-light);
-        border-radius: 999px;
-        padding: 0.48rem 0.85rem;
-        font-size: 0.9rem;
-    }
-
-    .landing-hint {
-        margin-top: 1.8rem;
-        color: var(--muted);
-        font-size: 0.95rem;
-    }
-
-    .topbar {
-        background: linear-gradient(135deg, rgba(214, 194, 168, 0.14), rgba(214, 194, 168, 0.05));
-        border: 1px solid var(--border);
-        border-radius: 24px;
-        box-shadow: var(--shadow);
-        padding: 1.25rem 1.4rem;
-        margin-bottom: 1.1rem;
-        animation: fadeSlideUp 0.45s ease-out;
-    }
-
-    .topbar-title {
-        font-size: 1.75rem;
-        font-weight: 800;
-        color: var(--sand-light);
-        margin-bottom: 0.15rem;
     }
 
     .topbar-subtitle {
@@ -320,7 +208,7 @@ st.markdown(
     }
 
     .metric-value {
-        font-size: 1.95rem;
+        font-size: 1.45rem;
         font-weight: 800;
         color: var(--sand-light);
         margin-bottom: 0.2rem;
@@ -373,7 +261,7 @@ st.markdown(
 
     .regime-card-label {
         color: var(--sand-light);
-        font-size: 1.65rem;
+        font-size: 1.35rem;
         font-weight: 800;
         margin-bottom: 0.35rem;
     }
@@ -436,14 +324,14 @@ st.markdown(
     }
 
     .stButton > button {
-        background: linear-gradient(135deg, var(--sand) 0%, #b79a77 100%);
-        color: #111111;
-        border: none;
-        border-radius: 999px;
-        padding: 0.65rem 1.1rem;
-        font-weight: 700;
-        box-shadow: var(--shadow);
+        background: #32383e;
+        color: #eed1a6;
+        border: 1px solid #897254;
+        border-radius: 9px;
+        padding: 0.5rem 0.75rem;
     }
+    .stButton > button:hover { background: #433c34; border-color: #d8b27d; }
+    .stButton > button p { color: inherit; }
 
     .stRadio > div {
         background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(214,194,168,0.04));
@@ -475,14 +363,14 @@ st.markdown(
     }
 
     div[data-testid="stPopover"] > div {
-        background: #161616 !important;
+        background: #2d333a !important;
         border: 1px solid rgba(214, 194, 168, 0.22) !important;
         border-radius: 18px !important;
         box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35) !important;
     }
 
     div[data-testid="stPopoverContent"] {
-        background: #161616 !important;
+        background: #2d333a !important;
         border: 1px solid rgba(214, 194, 168, 0.22) !important;
     }
 
@@ -510,7 +398,7 @@ st.markdown(
 
     .popover-text {
         font-size: 0.95rem;
-        line-height: 1.65;
+        line-height: 1.5;
         color: #e7d8c5 !important;
     }
 
@@ -596,9 +484,7 @@ def render_welcome_publication(data):
     target.metric("Regime-Based Target Exposure", f"{exposure:.0%}" if exposure is not None else "Unavailable")
     with published:
         st.metric("Latest published market session", session_label)
-        st.caption("Verified publication freshness")
         st.markdown(f"**{publication_freshness(publication)}**")
-    st.caption("Filtered regime at the published close. Exposure targets the next session; it is not an ML forecast or a personalised recommendation.")
 
 
 def render_update_diagnostics(data):
@@ -629,44 +515,43 @@ def render_update_diagnostics(data):
 
 
 def show_landing():
-    st.title("RISKBEX")
-    st.markdown("**Developed by Alejandro Palomo Morales**")
-    st.header("What if Machine Learning could help investors adapt to changing market risk?")
-    st.subheader("Pursue market returns. Manage downside risk.")
-    snapshot_mode = os.getenv("RISKBEX_PRESENTATION_MODE") == "snapshot"
-    if snapshot_mode:
-        st.write("RISKBEX presents a validated, read-only publication of IBEX 35 risk models and adaptive investment strategies. A scheduled GitHub Actions workflow processes market updates. New sessions are published when market data is available and passes validation.")
-    else:
-        st.write("RISKBEX combines quantitative risk models, machine learning and an automated market-data pipeline to monitor the IBEX 35 and evaluate adaptive investment strategies designed to manage downside risk.")
+    st.write("Track IBEX 35 risk and see how strategies adjust market exposure.")
+    with st.container(key="pulse"):
+        render_welcome_publication(data)
     render_price_regimes(welcome_history(df, data), landing=True)
-    render_welcome_publication(data)
 
-    pipeline_highlight = "Validated Read-Only Publication" if snapshot_mode else "Automated Daily Pipeline"
-    st.markdown(
-        '<div class="welcome-highlights" aria-label="RISKBEX features">'
-        f'<span>{pipeline_highlight}</span>'
-        '<span>Markov + Machine Learning</span>'
-        '<span>IBEX 35 Market Data</span></div>',
-        unsafe_allow_html=True,
-    )
+    st.subheader("Explore RiskBEX")
+    snapshot_mode = os.getenv("RISKBEX_PRESENTATION_MODE") == "snapshot"
     cards = list(zip(PAGES[1:], [
         "Learn how the risk signals work.", "Compare returns, losses and missed upside.",
         "Explore what a hypothetical investment experienced.", "Read the latest published risk conditions.",
         "Examine the evidence, methods and limitations."]))
     for row in (cards,):
-        for col, (page, description) in zip(st.columns(len(row), border=True), row):
+        for index, (col, (page, description)) in enumerate(zip(st.columns(len(row), border=True), row), 1):
             with col:
                 with st.container(height="stretch"):
-                    st.markdown(f"### {page}")
+                    st.markdown(f"**{index:02}**")
                     st.write(description)
                 st.button("Explore " + page, key="welcome_" + page,
                           on_click=select_page, args=(page,), width="stretch")
     st.caption("Risk can be reduced, not eliminated. Signals can be wrong, losses remain possible and lower exposure can miss market gains. Profits are never guaranteed.")
-    st.caption("Start with Performance to assess the evidence, then try the Investment Simulator with your own hypothetical capital. Historical simulations do not guarantee future performance.")
+    with st.expander("About RiskBEX"):
+        pipeline_highlight = "Validated Read-Only Publication" if snapshot_mode else "Automated Daily Pipeline"
+        st.markdown(
+            '<div class="welcome-highlights" aria-label="RISKBEX features">'
+            f'<span>{pipeline_highlight}</span>'
+            '<span>Markov + Machine Learning</span>'
+            '<span>IBEX 35 Market Data</span></div>',
+            unsafe_allow_html=True,
+        )
+        if snapshot_mode:
+            st.caption("A scheduled GitHub Actions workflow processes market updates. New sessions are published when market data is available and passes validation.")
+        st.caption("Pursue market returns. Manage downside risk.")
+        st.markdown("**Developed by Alejandro Palomo Morales**")
 
 
 def show_overview():
-    st.title("How RISKBEX Reads Risk")
+    st.header("How RISKBEX Reads Risk")
     st.write("The goal is to participate in market returns while taking less exposure when conditions look vulnerable. Exposure means the share allocated to the index; the remainder is hypothetical cash. Less exposure can soften losses, but also reduce gains.")
     st.markdown("**Market data → Risk indicators → Regime / ML forecast → Exposure adjustment**")
     st.caption("Signals describe risk, not certain price moves. Exposure targets use information available before the return session.")
@@ -852,10 +737,13 @@ def select_period(frame, key):
     return frame if days is None else frame[frame.date >= frame.date.max() - pd.Timedelta(days=days)]
 
 
+RISK_COLORS = ["#69d6be", "#f0c36b", "#ff8784"]
+
+
 def render_price_regimes(frame, landing=False):
     if landing:
-        st.subheader("IBEX 35 · A Year of Market Risk")
-        st.caption("Published closing prices and same-session filtered MAIN regimes. Up to 252 trading sessions; colours describe risk, not certain future price moves.")
+        st.subheader("IBEX 35 · Closing prices by risk regime")
+        st.caption("Up to 252 sessions. Risk is assessed at the close. Target exposure applies to the next session.")
     required = {"date", "ibex_close", "regime_label"}
     if frame.empty or not required.issubset(frame.columns):
         st.caption("IBEX 35 price and regime chart unavailable: aligned price history is not published.")
@@ -868,16 +756,19 @@ def render_price_regimes(frame, landing=False):
     chart_data = chart_data.rename(columns={"ibex_close": "IBEX 35 Close", "date": "Session"})
     base = alt.Chart(chart_data).encode(x=alt.X("Session:T", title="Market Session"),
         y=alt.Y("IBEX 35 Close:Q", scale=alt.Scale(zero=False)))
-    chart = base.mark_line(color="#d6c2a8").encode() + base.mark_circle(size=28).encode(
-        color=alt.Color("Market Regime:N", scale=alt.Scale(
-            domain=["Low Risk", "Medium Risk", "High Risk"], range=["#8fa99a", "#d2a450", "#c47b73"] if landing else ["#7fb58a", "#d2a450", "#be5a54"]),
-            legend=alt.Legend(orient="bottom", title=None) if landing else alt.Legend()),
-        tooltip=[alt.Tooltip("Session:T"), alt.Tooltip("IBEX 35 Close:Q", format=",.2f"), "Market Regime:N"])
-    if landing:
-        chart = chart.properties(height=250).configure_view(strokeOpacity=0).configure_axis(
-            labelColor="#e7d8c5", titleColor="#e7d8c5", gridColor="#302b25",
-            tickCount=4).configure_legend(labelColor="#e7d8c5").configure(background="#171717")
-    else:
+    regimes = ["Low Risk", "Medium Risk", "High Risk"]
+    chart = base.mark_line(color="#bac4cf", strokeWidth=1.5) + base.mark_point(
+        filled=True, size=42, opacity=1).encode(
+        color=alt.Color("Market Regime:N", scale=alt.Scale(domain=regimes, range=RISK_COLORS),
+                        legend=alt.Legend(orient="bottom", title=None, columns=2, labelLimit=145)),
+        shape=alt.Shape("Market Regime:N", scale=alt.Scale(
+            domain=regimes, range=["circle", "diamond", "triangle-up"]), legend=None),
+        tooltip=[alt.Tooltip("Session:T", format="%Y-%m-%d"),
+                 alt.Tooltip("IBEX 35 Close:Q", format=",.2f"), "Market Regime:N"])
+    chart = chart.properties(height=310 if landing else 260).configure_view(strokeOpacity=0).configure_axis(
+        labelColor="#dce2e8", titleColor="#dce2e8", gridColor="#414850", labelFontSize=12,
+        tickCount=4).configure_legend(labelColor="#e7d8c5", labelFontSize=12).configure(background="#22262b")
+    if not landing:
         st.subheader("IBEX 35 and Market Regimes")
     st.altair_chart(chart.interactive(), use_container_width=True)
 
@@ -1139,7 +1030,7 @@ def render_uncertainty_chart(history_df):
     ax.axhline(0.60, color="#d2a450", linewidth=1.0, linestyle="--", alpha=0.55)
     ax.set_ylim(0, 1)
     ax.set_ylabel("Probability")
-    ax.legend(facecolor="#171717", edgecolor="#4a4035", labelcolor="#ddd4c9")
+    ax.legend(facecolor="#22262b", edgecolor="#4a4035", labelcolor="#ddd4c9")
     style_regime_axis(ax)
     fig.autofmt_xdate()
     fig.tight_layout()
@@ -1156,8 +1047,8 @@ def prepare_regime_history(records):
 
 
 def style_regime_axis(ax):
-    ax.set_facecolor("#171717")
-    ax.figure.set_facecolor("#171717")
+    ax.set_facecolor("#22262b")
+    ax.figure.set_facecolor("#22262b")
     ax.tick_params(colors="#ddd4c9")
     ax.xaxis.label.set_color("#ddd4c9")
     ax.yaxis.label.set_color("#ddd4c9")
@@ -1168,11 +1059,7 @@ def style_regime_axis(ax):
 
 
 def render_regime_timeline(history_df):
-    color_map = {
-        1: "#7fb58a",
-        2: "#d2a450",
-        3: "#be5a54",
-    }
+    color_map = dict(enumerate(RISK_COLORS, start=1))
     fig, ax = plt.subplots(figsize=(10, 2.8))
     colors = history_df["risk_order"].map(color_map).fillna("#d6c2a8")
     ax.scatter(
@@ -1228,7 +1115,7 @@ def render_transition_heatmap(transition_records):
                 f"{value:.1%}",
                 ha="center",
                 va="center",
-                color="#f8f6f2" if value < 0.55 else "#171717",
+                color="#f8f6f2" if value < 0.55 else "#22262b",
                 fontsize=9,
                 fontweight="bold",
             )
@@ -1270,7 +1157,7 @@ def render_duration_bars(duration_records):
     ax.set_xticks(list(x_positions))
     ax.set_xticklabels([risk_label(label) for label in labels])
     ax.set_ylabel("Trading Sessions")
-    ax.legend(facecolor="#171717", edgecolor="#4a4035", labelcolor="#ddd4c9")
+    ax.legend(facecolor="#22262b", edgecolor="#4a4035", labelcolor="#ddd4c9")
     style_regime_axis(ax)
     fig.tight_layout()
     st.pyplot(fig, use_container_width=True)
@@ -1434,7 +1321,7 @@ def render_backtest_line_chart(backtest_df, columns, labels, title, ylabel):
     for column, label, color in zip(columns, labels, colors):
         ax.plot(backtest_df["date"], backtest_df[column], linewidth=2.0, label=label, color=color)
     ax.set_ylabel(ylabel)
-    ax.legend(facecolor="#171717", edgecolor="#4a4035", labelcolor="#ddd4c9")
+    ax.legend(facecolor="#22262b", edgecolor="#4a4035", labelcolor="#ddd4c9")
     style_regime_axis(ax)
     fig.autofmt_xdate()
     fig.tight_layout()
@@ -1458,7 +1345,7 @@ def render_backtest_exposure(backtest_df):
     ax.set_yticks([0.25, 0.75, 1.0])
     ax.set_ylim(0.15, 1.05)
     ax.set_ylabel("Exposure")
-    ax.legend(facecolor="#171717", edgecolor="#4a4035", labelcolor="#ddd4c9")
+    ax.legend(facecolor="#22262b", edgecolor="#4a4035", labelcolor="#ddd4c9")
     style_regime_axis(ax)
     fig.autofmt_xdate()
     fig.tight_layout()
@@ -1646,7 +1533,7 @@ def render_tail_event_timeline(tail_df, threshold):
     )
     ax.axhline(float(threshold), color="#d6c2a8", linestyle="--", linewidth=1.2, label="Tail threshold")
     ax.set_ylabel("Log return")
-    ax.legend(facecolor="#171717", edgecolor="#4a4035", labelcolor="#ddd4c9")
+    ax.legend(facecolor="#22262b", edgecolor="#4a4035", labelcolor="#ddd4c9")
     style_regime_axis(ax)
     fig.autofmt_xdate()
     fig.tight_layout()
@@ -1678,7 +1565,7 @@ def render_tail_cumulative_chart(tail_df):
         label="Regime Strategy",
     )
     ax.set_ylabel("Tail cumulative")
-    ax.legend(facecolor="#171717", edgecolor="#4a4035", labelcolor="#ddd4c9")
+    ax.legend(facecolor="#22262b", edgecolor="#4a4035", labelcolor="#ddd4c9")
     style_regime_axis(ax)
     fig.autofmt_xdate()
     fig.tight_layout()
@@ -1836,7 +1723,7 @@ def render_decision_explorer():
     line = base.mark_line(interpolate='step-after', color='#d6c2a8')
     transitions = alt.Chart(chart_data.loc[transition]).mark_point(size=65, shape='diamond', filled=True).encode(
         x='Signal Date:T', y='Target Exposure:Q', color=alt.Color('Market Regime:N',
-        scale=alt.Scale(domain=['Low Risk', 'Medium Risk', 'High Risk'], range=['#7fb58a', '#d2a450', '#be5a54'])),
+        scale=alt.Scale(domain=['Low Risk', 'Medium Risk', 'High Risk'], range=RISK_COLORS)),
         tooltip=['Signal Date:T', 'Target Session:N', 'Regime ID:O', 'Market Regime:N'])
     marker = alt.Chart(chart_data.loc[chart_data['Signal Date'] == pd.Timestamp(selected)]).mark_point(
         size=180, shape='circle', filled=True, color='#67c7e5').encode(x='Signal Date:T', y='Target Exposure:Q')
@@ -2080,18 +1967,10 @@ sections = {}
 if current_page == "Welcome / Home":
     show_landing()
 else:
-    st.markdown(
-        f"""
-        <div class="topbar">
-            <div class="topbar-title">RISKBEX</div>
-            <div class="topbar-subtitle">
-                IBEX 35 Risk Intelligence · Publication Information Date: <b>{(data.get('publication') or {}).get('data_date', 'N/A') if data else 'N/A'}</b>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.button("Home", key="home", on_click=select_page, args=(PAGES[0],))
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.button("Home", key="home", on_click=select_page, args=(PAGES[0],))
+        session = (data.get("publication") or {}).get("data_date", "N/A") if data else "N/A"
+        st.caption(f"Latest published market session · {session}")
     st.session_state.primary_section = current_page
     st.radio("Sections", PAGES[1:], key="primary_section", horizontal=True,
              on_change=select_page, label_visibility="collapsed")
@@ -2356,6 +2235,9 @@ if "Models" in sections:
                     "**XGBoost** provides the Next-Session Regime Forecast. "
                     "**Expected Shortfall (CVaR)** measures average loss beyond the VaR threshold. "
                     "Model Confidence describes probability concentration, not guaranteed accuracy.")
+        with st.expander("How to read the home chart"):
+            st.write("Published closing prices and same-session filtered MAIN regimes. Up to 252 trading sessions; colours describe risk, not certain future price moves.")
+            st.write("Filtered regime at the published close. Exposure targets the next session; it is not an ML forecast or a personalised recommendation.")
         st.subheader("Markov Regimes")
 
         if hasattr(st, "segmented_control"):

@@ -19,8 +19,9 @@ CASEFOLD_ES = {key.casefold(): value for key, value in ES.items()}
 
 
 def language():
-    """Public presentation always uses English, including existing sessions."""
-    return 'en'
+    if get_script_run_ctx(suppress_warning=True) is None:
+        return 'en'
+    return streamlit.session_state.get('ui_language', 'en')
 
 
 def normalize(text):
@@ -80,9 +81,13 @@ def translate(text, lang=None, _depth=0):
     if translated is None:
         # Markdown and composed stories have structural separators, not arbitrary
         # substring replacement. This also localizes labels inside comparisons.
-        for separator in ('; ', ' — ', ' · ', '\n'):
+        # Match the entire description before splitting its internal punctuation.
+        for separator in (' — ', '; ', ' · ', '\n'):
             if separator in text:
                 return separator.join(translate(p, lang, _depth + 1) for p in text.split(separator))
+        label, separator, detail = key.partition(': ')
+        if separator and label in ES:
+            return ES[label] + separator + translate(detail, lang, _depth + 1)
         if key.startswith('**') and key.endswith('**'):
             translated = '**' + translate(key[2:-2], lang, _depth + 1) + '**'
         elif key.startswith('### '):
@@ -132,6 +137,12 @@ def chart_spec(chart):
                 result[key] = translate(result[key])
         if 'field' in result and 'title' not in result:
             result['title'] = translate(result['field'])
+        # Vega defaults to English month names independently of the UI language.
+        x = result.get('x')
+        if isinstance(x, dict) and x.get('type') == 'temporal' and x.get('axis', {}) is not None:
+            x.setdefault('axis', {})['format'] = '%d/%m/%y'
+        if result.get('type') == 'temporal' and '%b' in result.get('format', ''):
+            result['format'] = '%d/%m/%Y'
         if isinstance(result.get('domain'), list):
             result['domain'] = [translate(item) for item in result['domain']]
         return result
@@ -223,5 +234,15 @@ def _select_language():
 
 
 def render_language_selector():
-    """Keep the existing dashboard hook without exposing a language switch."""
-    return None
+    """Native segments; language names remain usable without flag rendering."""
+    if 'ui_language' not in streamlit.session_state:
+        requested = streamlit.query_params.get('lang', 'en')
+        streamlit.session_state.ui_language = requested if requested in LANGUAGES else 'en'
+    streamlit.session_state._last_ui_language = streamlit.session_state.ui_language
+    # The URL initializes a new session; thereafter session state is authoritative.
+    # Also normalize missing/invalid URL values without touching the current view.
+    if streamlit.query_params.get('lang') != streamlit.session_state.ui_language:
+        streamlit.query_params['lang'] = streamlit.session_state.ui_language
+    streamlit.segmented_control('Language / Idioma', list(LANGUAGES), key='ui_language',
+                        format_func=LANGUAGES.get, on_change=_select_language,
+                        selection_mode='single', label_visibility='collapsed', width='content')
