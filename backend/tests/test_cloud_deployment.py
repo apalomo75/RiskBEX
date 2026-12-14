@@ -167,5 +167,5 @@ class CloudDeploymentTests(unittest.TestCase):
             self.assertFalse(publication['is_current'])
             self.assertIn(publication['freshness'], ['stale', 'historical', 'simulated'])
             self.assertEqual(publication['expected_data_date'], '2026-11-17')
-        with patch('src.riskbex.api.operational.utc_now', return_value=pd.Timestamp('2027-01-05T22:00Z')):
+        with patch('src.riskbex.api.operational.utc_now', return_value=pd.Timestamp('2028-01-05T22:00Z')):
             self.assertEqual(get('http://api:8000/latest-risk').status_code, 503)
