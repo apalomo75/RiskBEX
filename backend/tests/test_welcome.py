@@ -128,6 +128,8 @@ class WelcomeTests(unittest.TestCase):
                          [(r['Session'], r['IBEX 35 Close']) for r in translated])
         self.assertEqual([translate(r['Market Regime'], 'es') for r in values],
                          [r['Market Regime'] for r in translated])
+        axis = json.loads(app.get('vega_lite_chart')[0].proto.spec)['layer'][0]['encoding']['x']['axis']
+        self.assertEqual(axis['format'], '%d/%m/%y')
         spanish = json.dumps(json.loads(app.get('vega_lite_chart')[0].proto.spec), ensure_ascii=False)
         for label in ['Low Risk', 'Medium Risk', 'High Risk', 'IBEX 35 Close', 'Session']:
             self.assertIn(translate(label, 'es'), spanish)

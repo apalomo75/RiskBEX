@@ -137,6 +137,12 @@ def chart_spec(chart):
                 result[key] = translate(result[key])
         if 'field' in result and 'title' not in result:
             result['title'] = translate(result['field'])
+        # Vega defaults to English month names independently of the UI language.
+        x = result.get('x')
+        if isinstance(x, dict) and x.get('type') == 'temporal' and x.get('axis', {}) is not None:
+            x.setdefault('axis', {})['format'] = '%d/%m/%y'
+        if result.get('type') == 'temporal' and '%b' in result.get('format', ''):
+            result['format'] = '%d/%m/%Y'
         if isinstance(result.get('domain'), list):
             result['domain'] = [translate(item) for item in result['domain']]
         return result

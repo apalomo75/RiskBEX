@@ -101,7 +101,10 @@ st.markdown(
     .stApp h1 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: 0.045em; color: var(--sand); }
     .stApp h2 { font-size: 1.35rem; }
     .stApp h3 { font-size: 1.12rem; }
-    .stApp [data-testid="stCaptionContainer"] p { color: var(--muted); }
+    .stApp [data-testid="stCaptionContainer"] p,
+    .stApp [data-testid="stCaptionContainer"] { color: var(--muted) !important; }
+    /* The language names work even when the device lacks flag glyphs. */
+    .st-key-ui_language [data-testid="stIconEmoji"] { display: none; }
     .stApp [data-testid="stMetricValue"] { font-size: clamp(1.22rem, 2vw, 1.65rem); }
     .stApp [data-testid="stMetricValue"] > div { white-space: normal; overflow-wrap: anywhere; }
     .st-key-pulse [data-testid="stColumn"] {
