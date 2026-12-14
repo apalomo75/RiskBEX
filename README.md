@@ -5,11 +5,20 @@ exposición adaptativa calculada a partir del CVaR de entrenamiento del TFM.
 
 El producto reutiliza la API FastAPI y el dashboard Streamlit existentes con
 sus seis pestañas. El motor principal es MAIN; ROBUST se conserva como referencia
-académica y no participa en el futuro proceso diario.
+académica y no participa en la publicación diaria.
 
-Estado actual: motor MAIN offline reproducible y modelos persistidos. Todavía
-no hay actualización automática ni entrega pública activada por este sprint.
-La primera entrega prevista es **v0.1 — Market Risk Monitor**.
+**[Abrir la demo pública de RiskBEX](https://riskbex.streamlit.app/)**
+
+## Logro: publicación automática de datos del IBEX 35
+
+RiskBEX comprueba si hay nuevas sesiones del IBEX 35 mediante un flujo de
+[GitHub Actions programado de lunes a viernes](https://github.com/apalomo75/RiskBEX/actions/workflows/cloud-publication.yml).
+Cuando el proveedor entrega datos de una nueva sesión y estos superan las
+validaciones, el flujo los publica automáticamente para la demo. Si no hay datos
+nuevos validados, la demo conserva la última versión publicada y muestra la fecha
+de la sesión correspondiente.
+
+## Documentación
 
 - [Backend y ejecución actual](backend/README.md)
 - [Motor MAIN offline, ejemplos y plan mínimo de v0.1](backend/docs/sprint-2.md)
