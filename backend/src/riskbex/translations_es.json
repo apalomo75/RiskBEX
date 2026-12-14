@@ -1,4 +1,5 @@
 {
+  "A scheduled GitHub Actions workflow processes market updates. New sessions are published when market data is available and passes validation.": "Un flujo programado de GitHub Actions procesa las actualizaciones del mercado. Las nuevas sesiones se publican cuando los datos están disponibles y superan la validación.",
   "Track IBEX 35 risk and see how strategies adjust market exposure.": "Sigue el riesgo del IBEX 35 y descubre cómo las estrategias ajustan la exposición al mercado.",
   "Explore RiskBEX": "Explora RiskBEX",
   "About RiskBEX": "Acerca de RiskBEX",

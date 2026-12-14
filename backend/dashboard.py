@@ -544,6 +544,8 @@ def show_landing():
             '<span>IBEX 35 Market Data</span></div>',
             unsafe_allow_html=True,
         )
+        if snapshot_mode:
+            st.caption("A scheduled GitHub Actions workflow processes market updates. New sessions are published when market data is available and passes validation.")
         st.caption("Pursue market returns. Manage downside risk.")
         st.markdown("**Developed by Alejandro Palomo Morales**")
 
