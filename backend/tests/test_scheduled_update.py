@@ -69,7 +69,7 @@ class ScheduledTests(unittest.TestCase):
                 self.assertEqual(self.calendar.eligible(now).date().isoformat(), expected)
 
     def test_expired_calendar_fails_before_provider(self):
-        code, events, update = self.invoke(now='2027-02-01T20:15Z')
+        code, events, update = self.invoke(now='2028-02-01T20:15Z')
         self.assertEqual(code, 1)
         update.assert_not_called()
 

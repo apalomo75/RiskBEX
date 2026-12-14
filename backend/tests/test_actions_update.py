@@ -90,7 +90,7 @@ class RunnerTests(unittest.TestCase):
             bootstrap(self.root, self.work)
         shutil.copyfile(self.clean / 'cloud/approval.json', approval)
         with self.assertRaisesRegex(ValueError, 'coverage'):
-            candidate(self.root, self.work, now='2027-01-05T22:00Z')
+            candidate(self.root, self.work, now='2028-01-05T22:00Z')
 
     def test_market_clock_dst_weekends_holidays(self):
         cal = SessionCalendar.load(self.root / 'backend/config/bme-2026.json')

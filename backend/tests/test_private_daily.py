@@ -31,7 +31,7 @@ class PrivateDailyTests(unittest.TestCase):
                               ('2026-12-25T20:17Z', '2026-12-24')]:
             self.assertEqual(str(calendar.eligible(now).date()), expected)
         with self.assertRaises(ValueError):
-            calendar.eligible('2027-01-05T20:17Z')
+            calendar.eligible('2028-01-05T20:17Z')
 
     def test_truthful_noop_update_failure_and_regression_failure(self):
         for count, gate, failure in [(0, 'passed', False), (2, 'passed', False),

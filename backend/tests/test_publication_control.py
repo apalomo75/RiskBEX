@@ -231,7 +231,7 @@ class CalendarAndWorkflowTests(unittest.TestCase):
         from src.riskbex.actions_update import candidate
         with tempfile.TemporaryDirectory() as temp, patch.object(FileProvider, 'fetch') as fetch:
             with self.assertRaisesRegex(ValueError, 'coverage'):
-                candidate(ROOT, Path(temp) / 'work', now='2026-12-31T22:00Z', provider=FileProvider('unused'))
+                candidate(ROOT, Path(temp) / 'work', now='2027-12-31T22:00Z', provider=FileProvider('unused'))
             fetch.assert_not_called()
 
     def test_schedule_template_is_dormant_and_resolves_current_heads(self):
