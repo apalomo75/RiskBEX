@@ -9,40 +9,40 @@
     "cvar_95_60d": -0.01951675132756396,
     "downside_vol_20d": 0.004089768188941338,
     "downside_vol_60d": 0.005775711026217657,
-    "drawdown": -0.03344283121579561,
-    "ewma_vol": 0.00954979148042631,
-    "ret_1d": 0.00027124861361358093,
-    "ret_20d": 0.00775870849065236,
-    "ret_60d": 0.023422347943661343,
-    "skew_60d": 0.14047937619496312,
-    "vol_20d": 0.007359441215486488,
-    "vol_60d": 0.011067028193478079
+    "drawdown": -0.03274027589910611,
+    "ewma_vol": 0.009260576823520486,
+    "ret_1d": 0.0007265996591339327,
+    "ret_20d": 0.008098517800741827,
+    "ret_60d": 0.012977882493580124,
+    "skew_60d": 0.1765995289398994,
+    "vol_20d": 0.00735983067494749,
+    "vol_60d": 0.010976353064828442
   },
   "freshness": {
     "calendar_id": "bme-2026-2027-reviewed-v1",
-    "checked_at": "2026-12-29T03:03:49.465715+00:00",
-    "expected_data_date": "2026-12-28",
+    "checked_at": "2026-12-30T02:48:58.895684+00:00",
+    "expected_data_date": "2026-12-29",
     "status": "current_at_generation"
   },
-  "generated_at": "2026-12-29T03:03:49.465715+00:00",
+  "generated_at": "2026-12-30T02:48:58.895684+00:00",
   "information_available_after": "close_of_information_session",
-  "last_valid_session": "2026-12-28",
+  "last_valid_session": "2026-12-29",
   "market": {
-    "ibex_close": 19537.599609375,
-    "ret_1d": 0.00027124861361358093
+    "ibex_close": 19551.80078125,
+    "ret_1d": 0.0007265996591339327
   },
   "markov": {
     "economic_label": "low_risk",
     "horizon": "current_session_filtered_state",
     "parameter_id": "1884f3ed40c6aaae9a79022487659e045905b4802b507a6f8c3ce88d19e2e7d3",
     "probabilities": {
-      "0": 0.9156236813063396,
-      "1": 0.0007353188046533318,
-      "2": 0.08364099988900688
+      "0": 0.9439673602360709,
+      "1": 0.0004221826092095961,
+      "2": 0.055610457154719475
     },
     "regime": 0,
     "risk_order": 1,
-    "state_date": "2026-12-28"
+    "state_date": "2026-12-29"
   },
   "package_id": "riskbex-main-v1",
   "provenance": {
@@ -72,13 +72,13 @@
       "ml/inference.py": "9a2764a0e52c080589193f2a95f1009263e90f55f891da935de8c78ff947120a",
       "regimes/persistence.py": "00ce10de778f58d7bd2e41d9432ece824f0bedc9d2d2f36b63e04dab634049c3"
     },
-    "last_price_session": "2026-12-28",
+    "last_price_session": "2026-12-29",
     "live_market_freshness_verified": true,
     "manifest_sha256": "1e63e51d70278a60188db1351f5f5e081f8cfa011d82ce0012317ac4f676a68c",
     "models_retrained": false,
-    "operational_version": "9df5325f7f927334c006d7b2d9993aed6a918fa2e4cc211ad045c3fbe7b77419",
-    "price_prefix_sha256": "a92596ed877599a5ca128a79132219371961fc7e9c340319d208d1586540bbcc",
-    "price_rows_including_initialization": 6866,
+    "operational_version": "0c712658de25e0ef44978d557c084b43ea1934c4e1157384dd735a5cecfe0878",
+    "price_prefix_sha256": "0922c364389d5736e178a00769e0c98d0fb6d67e1231e8bc6fe7ecc0e5a667ad",
+    "price_rows_including_initialization": 6867,
     "regime_reference_sha256": "7b23766dc9a6f8d440d2523dc8e5e61d069b866b1e8403a0a44d2c064d15b1db",
     "required_versions": {
       "numpy": "2.3.4",
@@ -94,22 +94,22 @@
   },
   "requested_as_of": null,
   "schema_version": 1,
-  "signal_information_date": "2026-12-28",
+  "signal_information_date": "2026-12-29",
   "target_exposures": {
     "ml_hard": 1.0,
-    "ml_probability_weighted": 0.938658073480259,
+    "ml_probability_weighted": 0.9505951386025524,
     "regime_based": 1.0
   },
-  "target_session_date": "2026-12-29",
+  "target_session_date": "2026-12-30",
   "xgboost": {
     "economic_label": "low_risk",
     "horizon": "next_market_session",
-    "information_date": "2026-12-28",
+    "information_date": "2026-12-29",
     "model_id": "4368859c76af72ba48dd74158251faf0011e6a81c2162f73e94c21d98343469e",
     "probabilities": {
-      "0": 0.8505333662033081,
-      "1": 0.0006117757293395698,
-      "2": 0.14885485172271729
+      "0": 0.8796998858451843,
+      "1": 0.0006329672178253531,
+      "2": 0.11966714262962341
     },
     "regime_pred": 0,
     "risk_order": 1
